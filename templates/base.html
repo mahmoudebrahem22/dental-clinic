@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}BrightSmile Dental Clinic{% endblock %}</title>
+  <meta name="description" content="Modern dental clinic offering cleaning, whitening, implants and orthodontics. Book your appointment online.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="logo">🦷 BrightSmile</a>
+      <nav>
+        <a href="{{ url_for('index') }}#services">Services</a>
+        <a href="{{ url_for('index') }}#team">Team</a>
+        <a href="{{ url_for('index') }}#reviews">Reviews</a>
+        <a href="{{ url_for('index') }}#booking" class="btn btn-small">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 BrightSmile Dental Clinic. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

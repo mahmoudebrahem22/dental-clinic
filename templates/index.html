@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>A Healthy Smile Starts Here</h1>
+    <p>Modern, gentle and affordable dental care for the whole family.</p>
+    <a href="#booking" class="btn">Book an Appointment</a>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="grid">
+      {% for s in services %}
+      <div class="card">
+        <div class="icon">{{ s.icon }}</div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="team" class="section alt">
+  <div class="container">
+    <h2>Meet Our Doctors</h2>
+    <div class="grid">
+      {% for d in doctors %}
+      <div class="card center">
+        <div class="avatar">{{ d.name[4] }}</div>
+        <h3>{{ d.name }}</h3>
+        <p>{{ d.role }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="section">
+  <div class="container">
+    <h2>What Our Patients Say</h2>
+    <div class="grid">
+      {% for t in testimonials %}
+      <div class="card">
+        <p class="quote">&ldquo;{{ t.text }}&rdquo;</p>
+        <strong>{{ t.who }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="section alt">
+  <div class="container narrow">
+    <h2>Book Your Appointment</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('book') }}" class="form">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required maxlength="100">
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" name="phone" required maxlength="20">
+
+      <label for="service">Service *</label>
+      <select id="service" name="service" required>
+        {% for s in services %}
+        <option value="{{ s.name }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="date">Preferred Date *</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="message">Message (optional)</label>
+      <textarea id="message" name="message" rows="3" maxlength="500"></textarea>
+
+      <button type="submit" class="btn">Request Appointment</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
